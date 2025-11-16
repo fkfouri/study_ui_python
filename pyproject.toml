@@ -4,4 +4,31 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "flet[all]>=0.28.3",
+    "nicegui>=3.3.0",
+    "sketchingpy>=0.3.2",
+    "taskipy>=1.14.1",
+]
+
+[dependency-groups]
+dev = [
+    "black>=25.11.0",
+    "pytest-cov>=7.0.0",
+    "ruff>=0.14.5",
+]
+
+
+
+[tool.taskipy.tasks]
+pre_lint = { cmd = "echo 'Black' && black .", help = "apply the black linter" }
+lint = { cmd = "ruff check . --fix", help = "apply ruff linter" }
+# post_lint = "sqlfmt ."
+# post_lint = "sqlfluff lint ."
+tree = "uv tree > ./pip.tree"
+test = "coverage run -m pytest -s -x -v --junitxml='./.pytest_cache/test-result.xml'"
+post_test = "coverage report -m && coverage html"
+setup = "uv sync --active"
+
+# f="uv run flet --web -d -r --port 8000 src/fleat_study/f02.py"
+f="scripts/_fleat.sh"
