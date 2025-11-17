@@ -5,6 +5,7 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
+    "ezdxf[draw]>=1.4.3",
     "flet[all]>=0.28.3",
     "nicegui>=3.3.0",
     "sketchingpy>=0.3.2",
@@ -31,4 +32,4 @@ post_test = "coverage report -m && coverage html"
 setup = "uv sync --active"
 
 # f="uv run flet --web -d -r --port 8000 src/fleat_study/f02.py"
-f="scripts/_fleat.sh"
+f="scripts/_flet.sh"
